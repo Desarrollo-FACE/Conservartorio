@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cursos</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body class="bg-light d-flex flex-column vh-100 overflow-hidden">
+    <app-navbar></app-navbar>
+
+    <div class="d-flex flex-grow-1 overflow-hidden">
+      <app-sidebar></app-sidebar>
+
+      <main class="flex-grow-1 p-4 overflow-auto">
+        <div class="page-header">
+          <div>
+            <h2><i class="fa-solid fa-book text-primary me-2"></i>Gestionar Cursos</h2>
+            <p>Catálogo de cursos académicos, niveles, instrumentos y docentes asignados del conservatorio.</p>
+          </div>
+          <div>
+            <button
+              class="btn btn-primary fw-semibold"
+              id="btnNuevoCurso"
+              data-bs-toggle="modal"
+              data-bs-target="#modalCurso"
+            >
+              <i class="fa-solid fa-plus me-1"></i> Nuevo Curso
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table
+                id="tablaCursos"
+                class="table table-hover w-100 align-middle"
+              >
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Tipo / Nivel</th>
+                    <th>Periodo de Estudios</th>
+                    <th>Docente</th>
+                    <th>Descripción</th>
+                    <th class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal fade" id="modalCurso" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="modalTitulo">Registrar Curso</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <form id="formCurso">
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label for="codigo" class="form-label fw-semibold"
+                    >Código del Curso</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="codigo"
+                    maxlength="16"
+                    placeholder="Ej: INS-PIAN-N1-261"
+                    required
+                  />
+                </div>
+                <div class="col-md-8 mb-3">
+                  <label for="nombre" class="form-label fw-semibold"
+                    >Nombre del Curso</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    maxlength="64"
+                    placeholder="Ej: Piano"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label for="tipo" class="form-label fw-semibold"
+                    >Tipo de Curso</label
+                  >
+                  <select class="form-select" id="tipo" required>
+                    <option value="instrumento" selected>Instrumento</option>
+                    <option value="teorico">Teórico</option>
+                  </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="nivel" class="form-label fw-semibold"
+                    >Nivel</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nivel"
+                    maxlength="32"
+                    placeholder="Ej: Nivel 1, Básico 2"
+                  />
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="selectInstrumento" class="form-label fw-semibold"
+                    >Instrumento Asociado</label
+                  >
+                  <select class="form-select" id="selectInstrumento">
+                    <option value="">-- Sin instrumento --</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="year" class="form-label fw-semibold">Año</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="year"
+                    placeholder="Ej: 2026"
+                    min="1990"
+                    max="2100"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="periodo" class="form-label fw-semibold"
+                    >Periodo / Semestre</label
+                  >
+                  <select class="form-select" id="periodo" required>
+                    <option value="" disabled selected>Seleccione periodo...</option>
+                    <option value="1">Periodo 1 (Primer Semestre)</option>
+                    <option value="2">Periodo 2 (Segundo Semestre)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="selectDocente" class="form-label fw-semibold"
+                  >Docente Asignado</label
+                >
+                <select class="form-select" id="selectDocente">
+                  <option value="">-- Sin docente asignado --</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="descripcion" class="form-label fw-semibold"
+                  >Descripción</label
+                >
+                <textarea
+                  class="form-control"
+                  id="descripcion"
+                  rows="3"
+                  maxlength="255"
+                  placeholder="Describe brevemente el contenido del curso (opcional)"
+                ></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Guardar Curso
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/cursos.js"></script>
+  </body>
+</html>

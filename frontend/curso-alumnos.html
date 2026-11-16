@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Alumnos del Curso</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body class="bg-light d-flex flex-column vh-100 overflow-hidden">
+    <app-navbar></app-navbar>
+
+    <div class="d-flex flex-grow-1 overflow-hidden">
+      <app-sidebar></app-sidebar>
+
+      <main class="flex-grow-1 p-4 overflow-auto">
+        <div class="mb-3">
+          <a href="/cursos.html" class="btn btn-sm btn-outline-secondary"
+            ><i class="fa-solid fa-arrow-left"></i> Volver a Cursos</a
+          >
+        </div>
+
+        <div class="page-header">
+          <div>
+            <h2><i class="fa-solid fa-graduation-cap text-primary me-2"></i>Alumnos Inscritos</h2>
+            <p id="cursoInfo">Cargando información del curso...</p>
+          </div>
+          <div class="d-flex gap-2 mt-2 mt-md-0">
+            <button
+              class="btn btn-primary fw-semibold"
+              id="btnInscribirAlumno"
+              data-bs-toggle="modal"
+              data-bs-target="#modalInscribir"
+            >
+              <i class="fa-solid fa-user-plus me-1"></i> Inscribir Alumno
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table
+                id="tablaAlumnos"
+                class="table table-hover w-100 align-middle"
+              >
+                <thead>
+                  <tr>
+                    <th>RUT</th>
+                    <th>Nombre Alumno</th>
+                    <th>Estado</th>
+                    <th>Nota Final</th>
+                    <th>Asistencia</th>
+                    <th class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Llenado dinámicamente por DataTables -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal para Inscribir Alumno -->
+    <div
+      class="modal fade"
+      id="modalInscribir"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Inscribir Nuevo Alumno</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <form id="formInscribir">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="selectAlumno" class="form-label"
+                  >Seleccionar Alumno</label
+                >
+                <select class="form-select" id="selectAlumno" required>
+                  <option value="" disabled selected>
+                    Cargando alumnos disponibles...
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-success">Inscribir</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para Actualizar Nota y Estado -->
+    <div
+      class="modal fade"
+      id="modalCalificar"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Calificar Alumno</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <form id="formCalificar">
+            <div class="modal-body">
+              <p class="fw-bold mb-3" id="nombreAlumnoCalificar">Alumno: -</p>
+
+              <div class="mb-3">
+                <label for="notaFinal" class="form-label">Nota Final</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  min="1.0"
+                  max="7.0"
+                  class="form-control"
+                  id="notaFinal"
+                  placeholder="Ej: 6.5"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="asistencia" class="form-label"
+                  >Asistencia (%)</label
+                >
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  max="100"
+                  class="form-control"
+                  id="asistencia"
+                  placeholder="Ej: 85"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="estado" class="form-label">Estado</label>
+                <select class="form-select" id="estado" required>
+                  <option value="Cursando">Cursando</option>
+                  <option value="Inscrito">Inscrito</option>
+                  <option value="Aprobado">Aprobado</option>
+                  <option value="Reprobado">Reprobado</option>
+                  <option value="Retirado">Retirado</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-warning">
+                Guardar Calificación
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Préstamo de Instrumento -->
+    <div class="modal fade" id="modalPrestamo" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">
+              <i class="fa-solid fa-guitar me-2"></i>Gestión de Préstamos del Alumno
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <input type="hidden" id="idAlumnoPrestamo" value="" />
+
+            <!-- Cabecera de Alumno y Botón de Nuevo Préstamo -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center pb-3 mb-3 border-bottom gap-2">
+              <div>
+                <span class="text-muted small d-block">Estudiante</span>
+                <h5 class="fw-bold text-primary mb-0" id="nombreAlumnoPrestamo">Alumno: -</h5>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-primary"
+                id="btnToggleFormNuevoPrestamo"
+              >
+                <i class="fa-solid fa-plus me-1"></i> Nuevo Préstamo
+              </button>
+            </div>
+
+            <!-- Formulario colapsable para Registrar Nuevo Préstamo -->
+            <div id="contenedorFormNuevoPrestamo" class="card card-body bg-light border-0 mb-4 d-none shadow-sm">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark m-0">
+                  <i class="fa-solid fa-file-circle-plus text-primary me-2"></i>Registrar Nuevo Préstamo de Instrumento
+                </h6>
+                <button type="button" class="btn-close btn-sm" id="btnCerrarFormNuevoPrestamo" aria-label="Cerrar"></button>
+              </div>
+              <form id="formPrestamo">
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="selectInstrumentoPrestamo" class="form-label fw-semibold small">Instrumento</label>
+                    <select class="form-select form-select-sm" id="selectInstrumentoPrestamo" required>
+                      <option value="" disabled selected>Seleccione un instrumento...</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="selectEstadoPrestamo" class="form-label fw-semibold small">Estado Inicial</label>
+                    <select class="form-select form-select-sm" id="selectEstadoPrestamo" required>
+                      <option value="Prestado" selected>Prestado</option>
+                      <option value="Pendiente">Pendiente</option>
+                      <option value="Deudor">Deudor</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="fechaPrestamo" class="form-label fw-semibold small">Fecha de Préstamo</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      id="fechaPrestamo"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="fechaDevolucion" class="form-label fw-semibold small">Fecha Devolución Estimada</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      id="fechaDevolucion"
+                    />
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCancelarNuevoPrestamo">
+                    Cancelar
+                  </button>
+                  <button type="submit" class="btn btn-sm btn-success">
+                    <i class="fa-solid fa-floppy-disk me-1"></i> Guardar Préstamo
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Listado de Préstamos Registrados del Alumno -->
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold text-secondary mb-0">
+                  <i class="fa-solid fa-clock-rotate-left me-2"></i>Historial y Préstamos Activos
+                </h6>
+                <span id="contadorPrestamos" class="badge bg-light text-dark border">0 préstamos</span>
+              </div>
+              <div id="contenedorListaPrestamos">
+                <div class="text-center py-4 text-muted">
+                  <i class="fa-solid fa-spinner fa-spin me-2"></i>Cargando préstamos...
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/curso-alumnos.js"></script>
+  </body>
+</html>
+

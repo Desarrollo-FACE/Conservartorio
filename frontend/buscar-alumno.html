@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buscar Alumno</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body class="bg-light d-flex flex-column vh-100 overflow-hidden">
+    <app-navbar></app-navbar>
+
+    <div class="d-flex flex-grow-1 overflow-hidden">
+      <app-sidebar></app-sidebar>
+
+      <main class="flex-grow-1 p-4 overflow-auto">
+        <div class="page-header">
+          <div>
+            <h2><i class="fa-solid fa-magnifying-glass text-primary me-2" aria-hidden="true"></i>Buscar Alumno</h2>
+            <p>Consulta integral de expediente académico, historial de cursos, matrícula y préstamos.</p>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4" style="overflow: visible;">
+          <div class="card-body p-4" style="overflow: visible;">
+            <form id="formBuscarAlumno" class="search-container" autocomplete="off">
+              <label for="inputBusqueda" class="visually-hidden">Buscar alumno por RUT o nombre</label>
+              <div id="searchGroup" class="input-group input-group-lg search-input-group">
+                <span class="input-group-text bg-white border-0 ps-3">
+                  <i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i>
+                </span>
+                <input
+                  type="text"
+                  id="inputBusqueda"
+                  class="form-control border-0 fs-6 shadow-none"
+                  placeholder="Buscar alumno por RUT (ej: 44444444-4) o nombre..."
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dropdownSugerencias"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="btnLimpiar"
+                  class="btn bg-white border-0 text-muted d-none px-3"
+                  title="Limpiar búsqueda"
+                  aria-label="Limpiar búsqueda"
+                >
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <button type="submit" class="btn btn-primary px-4 fw-bold border-0">
+                  <i class="fa-solid fa-magnifying-glass me-1" aria-hidden="true"></i> Buscar
+                </button>
+              </div>
+
+              <div
+                id="dropdownSugerencias"
+                role="listbox"
+                aria-label="Sugerencias de alumnos"
+                class="search-suggestions d-none"
+              ></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="contenedorFichaAlumno">
+          <div id="estadoInicial" class="text-center py-5">
+            <div class="mb-3">
+              <i class="fa-solid fa-id-card-clip text-muted" style="font-size: 4rem; opacity: 0.3;" aria-hidden="true"></i>
+            </div>
+            <h5 class="text-muted fw-semibold">Esperando búsqueda</h5>
+            <p class="text-muted small mb-0">
+              Ingresa el RUT o nombre de un alumno en la barra superior para visualizar su ficha completa.
+            </p>
+          </div>
+
+          <div id="alertaNoEncontrado" class="alert alert-warning d-none text-center py-4 border-0 shadow-sm">
+            <i class="fa-solid fa-circle-exclamation text-dark fs-3 mb-2 d-block" aria-hidden="true"></i>
+            <h5 class="fw-bold mb-1 text-dark">No se encontró ningún alumno</h5>
+            <p class="mb-0 text-dark small" id="mensajeNoEncontrado">
+              No hay alumnos registrados que coincidan con la búsqueda.
+            </p>
+          </div>
+
+          <div id="fichaDetalle" class="d-none"></div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/js/buscar-alumno.js"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión - Conservatorio de Música</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body
+    class="bg-light d-flex align-items-center justify-content-center"
+    style="min-height: 100dvh"
+  >
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header main-header text-white text-center py-4 border-0">
+              <img
+                src="/logo-ubb.png"
+                alt="Logo UBB"
+                class="img-fluid mb-2"
+                style="max-height: 75px"
+              />
+              <h2 class="m-0 fw-bold fs-5 text-white">Conservatorio de Música</h2>
+            </div>
+            <div class="card-body p-4 p-md-5">
+              <form id="formLogin">
+                <div class="mb-3">
+                  <label for="rut" class="form-label fw-semibold text-dark"
+                    >RUT de Usuario</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="rut"
+                    placeholder="Ej: 12345678-9"
+                    required
+                    autofocus
+                  />
+                  <div class="form-text text-muted small">Ingresa tu RUT con o sin puntos y con guion.</div>
+                </div>
+                <div class="mb-4">
+                  <label for="password" class="form-label fw-semibold text-dark"
+                    >Contraseña</label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    placeholder="••••••••"
+                    required
+                  />
+                </div>
+                <div
+                  id="loginAlert"
+                  class="alert alert-danger d-none py-2 small"
+                  role="alert"
+                ></div>
+                <div class="d-grid mt-4">
+                  <button
+                    type="submit"
+                    class="btn btn-primary py-2 fw-semibold"
+                    id="btnLogin"
+                  >
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>

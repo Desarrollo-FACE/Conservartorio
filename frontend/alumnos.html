@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumnos</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="bg-light d-flex flex-column vh-100 overflow-hidden">
+    <app-navbar></app-navbar>
+
+    <div class="d-flex flex-grow-1 overflow-hidden">
+      <app-sidebar></app-sidebar>
+
+      <main class="flex-grow-1 p-4 overflow-auto">
+        <div class="page-header">
+          <div>
+            <h2><i class="fa-solid fa-user-graduate text-primary me-2"></i>Gestión de Alumnos</h2>
+            <p>Nómina general de alumnos matriculados, registro histórico y control de préstamos.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+            <label for="selectorTablaAlumnos" class="text-muted small fw-semibold d-none d-sm-inline">Vista:</label>
+            <select id="selectorTablaAlumnos" class="form-select form-select-sm shadow-none border" style="min-width: 190px;">
+              <option value="matriculados" selected>Alumnos Matriculados</option>
+              <option value="historico">Registro Histórico</option>
+              <option value="con_prestamo">Con Instrumento en Préstamo</option>
+            </select>
+            <button id="btnAbrirModalCargaExcel" class="btn btn-sm btn-success text-white shadow-sm d-flex align-items-center gap-1 d-none" data-bs-toggle="modal" data-bs-target="#modalCargaExcel" title="Carga de datos desde archivo Excel">
+              <i class="fa-solid fa-file-excel"></i>
+              <span class="d-none d-md-inline">Carga de Datos</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body" id="contenedorTablaAlumnos">
+            <div class="text-center py-5 text-muted">
+              <div class="spinner-border text-primary mb-3" role="status">
+                <span class="visually-hidden">Cargando...</span>
+              </div>
+              <p class="mb-0">Cargando base de datos de alumnos...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal fade" id="modalCargaExcel" tabindex="-1" aria-labelledby="modalCargaExcelLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow border-0">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title d-flex align-items-center gap-2" id="modalCargaExcelLabel">
+              <i class="fa-solid fa-file-excel"></i>
+              Carga de Datos de Alumnos desde Excel
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div id="dropZoneExcel" role="button" tabindex="0" aria-label="Seleccionar archivo Excel para carga de datos" class="border border-2 border-dashed rounded p-4 text-center cursor-pointer bg-light mb-3">
+              <input type="file" id="inputArchivoExcel" accept=".xlsx, .xls" class="d-none" />
+              <div id="dropZoneContenidoNormal">
+                <i class="fa-solid fa-cloud-arrow-up text-success fs-1 mb-2"></i>
+                <h6 class="fw-bold mb-1">Arrastra tu archivo Excel aquí o haz clic para explorar</h6>
+                <p class="text-muted small mb-0">Formatos soportados: .xlsx, .xls (Máximo 15 MB)</p>
+              </div>
+              <div id="dropZoneArchivoSeleccionado" class="d-none">
+                <i class="fa-solid fa-file-excel text-success fs-2 mb-2"></i>
+                <h6 class="fw-bold mb-1 text-truncate" id="nombreArchivoSeleccionado">archivo.xlsx</h6>
+                <span class="badge bg-secondary mb-2" id="tamanoArchivoSeleccionado">0 KB</span>
+                <br />
+                <button type="button" class="btn btn-sm btn-outline-danger mt-1" id="btnQuitarArchivo">
+                  <i class="fa-solid fa-xmark me-1"></i>Cambiar archivo
+                </button>
+              </div>
+            </div>
+
+            <div id="estadoCargaProgreso" class="d-none text-center py-4">
+              <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Procesando...</span>
+              </div>
+              <h6 class="fw-bold text-dark">Procesando archivo Excel...</h6>
+              <p class="text-muted small mb-0">Estamos registrando alumnos, asignando cursos y vinculando apoderados. Esto puede demorar unos segundos.</p>
+            </div>
+
+            <div id="contenedorResultadosCarga" class="d-none">
+              <div class="alert alert-success d-flex align-items-center gap-2 mb-3" role="alert">
+                <i class="fa-solid fa-circle-check fs-4"></i>
+                <div>
+                  <strong class="d-block">Carga de datos procesada con éxito</strong>
+                  <span id="textoResumenProcesados" class="small">Se han procesado los registros del archivo.</span>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3 text-center">
+                <div class="col-6 col-md-3">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Alumnos Nuevos</small>
+                    <span class="fs-5 fw-bold text-success" id="resumenAlumnosNuevos">0</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Actualizados</small>
+                    <span class="fs-5 fw-bold text-primary" id="resumenAlumnosActualizados">0</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Cursos Creados</small>
+                    <span class="fs-5 fw-bold text-primary" id="resumenCursosCreados">0</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Inscripciones</small>
+                    <span class="fs-5 fw-bold text-dark" id="resumenInscripciones">0</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-6 mt-2">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Préstamos Registrados</small>
+                    <span class="fs-5 fw-bold text-dark" id="resumenPrestamos">0</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-6 mt-2">
+                  <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Apoderados Vinculados</small>
+                    <span class="fs-5 fw-bold text-secondary" id="resumenApoderados">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="contenedorErroresFilas" class="d-none">
+                <h6 class="small fw-bold text-danger mb-2"><i class="fa-solid fa-triangle-exclamation me-1"></i>Filas con observaciones:</h6>
+                <div class="table-responsive border rounded" style="max-height: 160px; overflow-y: auto;">
+                  <table class="table table-sm table-striped mb-0 small">
+                    <thead class="table-light sticky-top">
+                      <tr>
+                        <th style="width: 70px;">Fila</th>
+                        <th>Alumno / Identificador</th>
+                        <th>Detalle</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaErroresFilasBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="button" class="btn btn-success text-white" id="btnIniciarCargaExcel" disabled>
+              <i class="fa-solid fa-upload me-1"></i>Subir y Procesar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/alumnos.js"></script>
+  </body>
+</html>

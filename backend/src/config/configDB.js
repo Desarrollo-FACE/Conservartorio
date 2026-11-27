@@ -16,20 +16,37 @@ import { MatriculaAlumno } from "../models/matricula_alumno.model.js";
 import { Agrupacion } from "../models/agrupacion.model.js";
 import { MatriculaAgrupacion } from "../models/matricula_agrupacion.model.js";
 import {
+  DATABASE_URL,
   DB_HOST,
   DB_PORT,
   DB_NAME,
   DB_USER,
   DB_PASSWORD,
+  DB_SSL,
 } from "./configEnv.js";
+
+const esHostSupabase =
+  Boolean(DATABASE_URL && DATABASE_URL.includes("supabase.")) ||
+  Boolean(DB_HOST && DB_HOST.includes("supabase."));
+
+const usarSSL =
+  DB_SSL === "true" ||
+  (DB_SSL !== "false" && esHostSupabase);
+
+const connectionOptions = DATABASE_URL
+  ? { url: DATABASE_URL }
+  : {
+      host: DB_HOST,
+      port: Number(DB_PORT) || 5432,
+      database: DB_NAME,
+      username: DB_USER,
+      password: DB_PASSWORD,
+    };
 
 export const AppDataSource = new DataSource({
   type: "postgres",
-  host: DB_HOST,
-  port: Number(DB_PORT) || 5432,
-  database: DB_NAME,
-  username: DB_USER,
-  password: DB_PASSWORD,
+  ...connectionOptions,
+  ssl: usarSSL ? { rejectUnauthorized: false } : false,
   entities: [
     Persona,
     Usuario,

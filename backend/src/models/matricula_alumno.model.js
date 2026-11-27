@@ -22,12 +22,12 @@ export const MatriculaAlumno = new EntitySchema({
       type: "decimal",
       precision: 5,
       scale: 2,
-      nullable: true,
+      nullable: false,
       default: 0,
     },
     monto: {
       type: "int",
-      nullable: true,
+      nullable: false,
       default: 0,
     },
     meses_totales: {

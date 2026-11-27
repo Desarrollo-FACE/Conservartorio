@@ -18,7 +18,7 @@ export const Docente = new EntitySchema({
     especialidad: {
       type: "varchar",
       length: 64,
-      nullable: true,
+      nullable: false,
     },
     created_at: {
       type: "timestamp",

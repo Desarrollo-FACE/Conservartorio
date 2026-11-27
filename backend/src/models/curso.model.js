@@ -36,12 +36,12 @@ export const Curso = new EntitySchema({
     tipo: {
       type: "varchar",
       length: 32,
-      nullable: true, // "instrumento" | "teorico"
+      nullable: false, // "instrumento" | "teorico"
     },
     nivel: {
       type: "varchar",
       length: 32,
-      nullable: true,
+      nullable: false,
     },
     year: {
       type: "int",

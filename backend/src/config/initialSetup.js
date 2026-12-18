@@ -39,6 +39,7 @@ export async function createAdmin() {
         rut: "11111111-1",
         nombres: "Administrador",
         apellido_paterno: "Principal",
+        apellido_materno: "Conservatorio",
         email: adminEmail,
         telefono: "911111111",
         direccion: "Conservatorio de Música UBB",

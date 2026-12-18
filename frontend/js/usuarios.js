@@ -43,8 +43,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!contenedorEspecialidad) return;
     if (cbDocente && cbDocente.checked) {
       contenedorEspecialidad.classList.remove("d-none");
+      if (inputEspecialidad) inputEspecialidad.required = true;
     } else {
       contenedorEspecialidad.classList.add("d-none");
+      if (inputEspecialidad) inputEspecialidad.required = false;
     }
   }
 
@@ -228,11 +230,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const checkCrear = document.getElementById("checkCrearCuenta")?.checked;
 
     const usuarioData = {
-      rut: document.getElementById("rut").value.trim() || null,
+      rut: document.getElementById("rut").value.trim(),
       nombres: document.getElementById("nombres").value.trim(),
-      apellido_paterno: apPatVal || null,
-      apellido_materno: apMatVal || null,
-      email: document.getElementById("email").value.trim() || null,
+      apellido_paterno: apPatVal,
+      apellido_materno: apMatVal,
+      email: document.getElementById("email").value.trim(),
       telefono: telVal || null,
       direccion: dirVal || null,
       fecha_nacimiento: fechaNacVal || null,
@@ -241,7 +243,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     if (rolesSeleccionados.includes("docente")) {
-      usuarioData.especialidad = especialidadVal || null;
+      usuarioData.especialidad = especialidadVal;
     }
 
     if (!modoEdicion) {

@@ -16,12 +16,13 @@ services:
       - DB_NAME=${DB_NAME}
       - DB_PORT=${DB_PORT}
       - DB_SSL=${DB_SSL:-}
+      - DB_SYNC=${DB_SYNC:-true}
       - JWT_SECRET=${JWT_SECRET}
       - CHOKIDAR_USEPOLLING=true
 
   database:
     container_name: database
-    image: postgres:17.11-alpine
+    image: postgres:17.5-alpine
     profiles:
       - local-db
     ports:

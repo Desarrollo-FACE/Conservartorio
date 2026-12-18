@@ -71,7 +71,7 @@ export async function createCurso(data) {
     nombre: data.nombre,
     descripcion: data.descripcion || null,
     tipo: data.tipo || (idInstrumento ? "instrumento" : "teorico"),
-    nivel: data.nivel || null,
+    nivel: data.nivel.trim(),
     year: Number(data.year),
     periodo: Number(data.periodo),
     id_docente: idDocente,

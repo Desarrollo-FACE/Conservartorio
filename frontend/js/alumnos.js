@@ -621,9 +621,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
+  // Carga de datos desde Excel deshabilitada temporalmente
   const btnAbrirModal = document.getElementById("btnAbrirModalCargaExcel");
-  if (btnAbrirModal && esAdmin) {
-    btnAbrirModal.classList.remove("d-none");
+  if (btnAbrirModal) {
+    btnAbrirModal.classList.add("d-none");
   }
 
   const dropZone = document.getElementById("dropZoneExcel");

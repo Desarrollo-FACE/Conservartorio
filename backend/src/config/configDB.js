@@ -23,6 +23,7 @@ import {
   DB_USER,
   DB_PASSWORD,
   DB_SSL,
+  DB_SYNC,
 } from "./configEnv.js";
 
 const esHostSupabase =
@@ -32,6 +33,8 @@ const esHostSupabase =
 const usarSSL =
   DB_SSL === "true" ||
   (DB_SSL !== "false" && esHostSupabase);
+
+const sincronizarEsquema = DB_SYNC !== "false";
 
 const connectionOptions = DATABASE_URL
   ? { url: DATABASE_URL }
@@ -64,16 +67,25 @@ export const AppDataSource = new DataSource({
     Agrupacion,
     MatriculaAgrupacion,
   ],
-  synchronize: true,
+  synchronize: sincronizarEsquema,
   logging: false,
 });
 
-export async function connectDB() {
-  try {
-    await AppDataSource.initialize();
-    console.log("=> Conexión exitosa a la base de datos PostgreSQL!");
-  } catch (error) {
-    console.error("Error al conectar con la base de datos:", error);
-    process.exit(1);
+export async function connectDB(maxIntentos = 10, esperaMs = 2000) {
+  for (let intento = 1; intento <= maxIntentos; intento++) {
+    try {
+      await AppDataSource.initialize();
+      console.log("=> Conexión exitosa a la base de datos PostgreSQL!");
+      return;
+    } catch (error) {
+      if (intento === maxIntentos) {
+        console.error("Error al conectar con la base de datos:", error);
+        process.exit(1);
+      }
+      console.warn(
+        `Base de datos no disponible aún (intento ${intento}/${maxIntentos}). Reintentando en ${esperaMs / 1000}s...`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, esperaMs));
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { getCachedUser, getAuthUser, clearAuthCache } from "../auth-state.js";
 import { Dropdown } from "bootstrap";
+import { getTheme, toggleTheme } from "../utils/theme.js";
 import "../utils/toast.js";
 
 class Navbar extends HTMLElement {
@@ -45,6 +46,8 @@ class Navbar extends HTMLElement {
       badgeRolClass = "bg-success";
     }
 
+    const esOscuro = getTheme() === "dark";
+
     const menuUsuario = usuario
       ? `
         <li class="nav-item dropdown list-unstyled">
@@ -62,6 +65,12 @@ class Navbar extends HTMLElement {
                 <li class="px-3 py-2 border-bottom mb-1">
                     <div class="fw-bold text-dark small">${nombreCompleto}</div>
                     <span class="badge ${badgeRolClass} mt-1">${rolPrincipal}</span>
+                </li>
+                <li class="mb-1 pb-1 border-bottom">
+                    <button type="button" id="btnToggleTheme" class="dropdown-item nav-theme-item d-flex align-items-center" aria-pressed="${esOscuro ? "true" : "false"}">
+                        <i id="themeToggleIcon" class="fa-solid ${esOscuro ? "fa-sun text-warning" : "fa-moon"} me-2" aria-hidden="true"></i>
+                        <span id="themeToggleText">${esOscuro ? "Tema Claro" : "Tema Oscuro"}</span>
+                    </button>
                 </li>
                 <li>
                     <button type="button" id="btnLogout" class="dropdown-item d-flex align-items-center text-danger">
@@ -103,6 +112,27 @@ class Navbar extends HTMLElement {
     const perfilDropdown = this.querySelector("#perfilDropdown");
     if (perfilDropdown) {
       new Dropdown(perfilDropdown);
+    }
+
+    const btnToggleTheme = this.querySelector("#btnToggleTheme");
+    if (btnToggleTheme) {
+      btnToggleTheme.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nuevoTema = toggleTheme();
+        const activoOscuro = nuevoTema === "dark";
+        btnToggleTheme.setAttribute("aria-pressed", activoOscuro ? "true" : "false");
+
+        const iconEl = this.querySelector("#themeToggleIcon");
+        const textEl = this.querySelector("#themeToggleText");
+        if (iconEl) {
+          iconEl.className = activoOscuro
+            ? "fa-solid fa-sun text-warning me-2"
+            : "fa-solid fa-moon me-2";
+        }
+        if (textEl) {
+          textEl.textContent = activoOscuro ? "Tema Claro" : "Tema Oscuro";
+        }
+      });
     }
 
     const mobileBtn = this.querySelector("#mobileSidebarToggle");

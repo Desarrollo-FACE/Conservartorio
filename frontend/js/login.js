@@ -1,3 +1,4 @@
+import "./utils/theme.js";
 import "../css/style.css";
 import { setCachedUser } from "./auth-state.js";
 

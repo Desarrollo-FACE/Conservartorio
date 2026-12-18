@@ -13,7 +13,10 @@
   --surface-bg: #f8fafc;
   --surface-card: #ffffff;
   --surface-card-hover: #f1f5f9;
+  --surface-subtle: #f8fafc;
   --card-border: #e2e8f0;
+  --row-border: #f1f5f9;
+  --input-border: #94a3b8;
 
   --text-dark: #0f172a;
   --text-body: #334155;
@@ -174,7 +177,21 @@ app-navbar {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-user-dropdown .dropdown-item:hover {
+.nav-user-dropdown .nav-theme-item {
+  color: var(--text-body);
+}
+
+.nav-user-dropdown .nav-theme-item i:not(.text-warning) {
+  color: var(--text-muted);
+}
+
+.nav-user-dropdown .nav-theme-item:hover,
+.nav-user-dropdown .nav-theme-item:focus-visible {
+  background-color: var(--surface-card-hover);
+  color: var(--text-dark);
+}
+
+.nav-user-dropdown .dropdown-item.text-danger:hover {
   background-color: #fee2e2;
   color: #b91c1c !important;
 }
@@ -221,7 +238,7 @@ app-navbar {
 }
 
 .card-header {
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   border-bottom: 1px solid var(--card-border);
   font-weight: 600;
 }
@@ -275,7 +292,7 @@ app-navbar {
 #tablaCursos thead th,
 #tablaAlumnos thead th,
 #tablaAlumnosDinamica thead th {
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
   color: var(--text-muted);
   font-weight: 600;
   font-size: 0.8rem;
@@ -294,7 +311,7 @@ app-navbar {
   vertical-align: middle;
   color: var(--text-body);
   font-size: 0.88rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--row-border);
 }
 
 .table-hover tbody tr:hover,
@@ -309,7 +326,9 @@ app-navbar {
 
 .dataTables_wrapper .dataTables_filter input {
   border-radius: var(--radius-md);
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--input-border);
+  background-color: var(--surface-card);
+  color: var(--text-dark);
   padding: 0.4rem 0.75rem;
   font-size: 0.875rem;
 }
@@ -321,7 +340,9 @@ app-navbar {
 
 .dataTables_wrapper .dataTables_length select {
   border-radius: var(--radius-md);
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--input-border);
+  background-color: var(--surface-card);
+  color: var(--text-dark);
   padding: 0.4rem 0.5rem;
   font-size: 0.875rem;
 }
@@ -374,7 +395,7 @@ table.dataTable thead .sorting_desc::after {
 .modal-footer {
   padding: 0.9rem 1.5rem;
   border-top: 1px solid var(--card-border);
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
 }
 
 app-sidebar {
@@ -717,8 +738,8 @@ app-sidebar {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #94a3b8;
-  background: #ffffff;
+  border: 1px solid var(--input-border);
+  background: var(--surface-card);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -730,7 +751,7 @@ app-sidebar {
 .search-input-group.has-suggestions {
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
-  border-bottom-color: #e2e8f0;
+  border-bottom-color: var(--card-border);
 }
 
 .search-suggestions {
@@ -738,8 +759,8 @@ app-sidebar {
   top: 100%;
   left: 0;
   right: 0;
-  background: #ffffff;
-  border: 1px solid #94a3b8;
+  background: var(--surface-card);
+  border: 1px solid var(--input-border);
   border-top: none;
   border-bottom-left-radius: var(--radius-md);
   border-bottom-right-radius: var(--radius-md);
@@ -756,7 +777,7 @@ app-sidebar {
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--row-border);
   transition: background-color 0.12s ease;
 }
 
@@ -803,10 +824,10 @@ app-sidebar {
 /* El borde izquierdo de 5px codifica el estado semántico de la alerta (éxito, error, advertencia o información) */
 .toast-notification {
   pointer-events: auto;
-  background: #ffffff;
+  background: var(--surface-card);
   border-radius: var(--radius-md, 8px);
   box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--card-border);
   border-left: 5px solid;
   overflow: hidden;
   display: flex;
@@ -911,7 +932,7 @@ app-sidebar {
 
 .toast-notification .toast-close-btn:hover {
   color: var(--text-dark);
-  background-color: #f1f5f9;
+  background-color: var(--surface-card-hover);
 }
 
 .border-dashed {
@@ -999,4 +1020,150 @@ app-sidebar {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+[data-bs-theme="dark"] {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #2563eb;
+  --color-primary-light: rgba(56, 189, 248, 0.12);
+  --color-primary-subtle: rgba(59, 130, 246, 0.2);
+  --color-accent: #60a5fa;
+
+  --surface-bg: #0f172a;
+  --surface-card: #1e293b;
+  --surface-card-hover: #293548;
+  --surface-subtle: #162032;
+  --card-border: #334155;
+  --row-border: #293548;
+  --input-border: #475569;
+
+  --text-dark: #f8fafc;
+  --text-body: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-light: #94a3b8;
+
+  --sidebar-bg: #131c2e;
+  --sidebar-border: #293548;
+  --sidebar-hover: #243247;
+}
+
+[data-bs-theme="dark"] a:focus-visible,
+[data-bs-theme="dark"] button:focus-visible,
+[data-bs-theme="dark"] input:focus-visible,
+[data-bs-theme="dark"] select:focus-visible,
+[data-bs-theme="dark"] textarea:focus-visible,
+[data-bs-theme="dark"] [tabindex="0"]:focus-visible {
+  outline-color: #60a5fa;
+}
+
+[data-bs-theme="dark"] body.bg-light {
+  background-color: var(--surface-bg) !important;
+  color: var(--text-body);
+}
+
+[data-bs-theme="dark"] .bg-white {
+  background-color: var(--surface-card) !important;
+  color: var(--text-body);
+}
+
+[data-bs-theme="dark"] .card .bg-light:not(.badge),
+[data-bs-theme="dark"] .modal-content .bg-light:not(.badge),
+[data-bs-theme="dark"] .modal-footer.bg-light {
+  background-color: var(--surface-subtle) !important;
+  border-color: var(--card-border) !important;
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-body);
+  --bs-table-border-color: var(--row-border);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-hover-bg: var(--color-primary-light);
+}
+
+[data-bs-theme="dark"] .table-light,
+[data-bs-theme="dark"] .table thead.table-light th {
+  --bs-table-bg: var(--surface-subtle);
+  --bs-table-color: var(--text-muted);
+  background-color: var(--surface-subtle) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--card-border) !important;
+}
+
+[data-bs-theme="dark"] .text-primary {
+  color: #60a5fa !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Mantiene texto oscuro en insignias amarillas o celestes solidas para cumplir WCAG AA */
+[data-bs-theme="dark"] .text-dark:not(.bg-warning):not(.bg-info) {
+  color: var(--text-dark) !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  color: #60a5fa;
+  border-color: #3b82f6;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary:hover,
+[data-bs-theme="dark"] .btn-outline-primary:focus,
+[data-bs-theme="dark"] .btn-outline-primary:active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .badge.bg-light {
+  background-color: #293548 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+[data-bs-theme="dark"] .badge.bg-primary-subtle {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .badge.bg-info-subtle {
+  background-color: rgba(56, 189, 248, 0.16) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .badge.bg-warning-subtle {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  color: #fcd34d !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .alert-warning .text-dark {
+  color: #fde68a !important;
+}
+
+[data-bs-theme="dark"] .nav-user-dropdown .dropdown-item.text-danger:hover {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5 !important;
+}
+
+[data-bs-theme="dark"] #dropZoneExcel:hover,
+[data-bs-theme="dark"] #dropZoneExcel.dragover,
+[data-bs-theme="dark"] #dropZoneExcel:focus-visible {
+  background-color: rgba(25, 135, 84, 0.16) !important;
+  border-color: #22c55e !important;
+}
+
+[data-bs-theme="dark"] .list-group-item {
+  background-color: var(--surface-card);
+  border-color: var(--card-border);
+  color: var(--text-body);
+}
+
+[data-bs-theme="dark"] .list-group-item-action:hover,
+[data-bs-theme="dark"] .list-group-item-action:focus {
+  background-color: var(--surface-card-hover);
+  color: var(--text-dark);
 }

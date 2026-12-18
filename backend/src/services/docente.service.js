@@ -59,11 +59,11 @@ export async function createDocente(data) {
   if (!docente) {
     docente = docenteRepository.create({
       id_persona: persona.id,
-      especialidad: data.especialidad ? data.especialidad.trim() : null,
+      especialidad: data.especialidad.trim(),
     });
     docente = await docenteRepository.save(docente);
   } else if (data.especialidad !== undefined) {
-    docente.especialidad = data.especialidad ? data.especialidad.trim() : null;
+    docente.especialidad = data.especialidad.trim();
     docente = await docenteRepository.save(docente);
   }
 
@@ -83,7 +83,7 @@ export async function updateDocente(id, data) {
   await updatePersona(docente.id_persona, data);
 
   if (data.especialidad !== undefined) {
-    docente.especialidad = data.especialidad ? data.especialidad.trim() : null;
+    docente.especialidad = data.especialidad.trim();
     await docenteRepository.save(docente);
   }
 

@@ -5,9 +5,11 @@ const camposPropiosDocente = Joi.object({
   especialidad: Joi.string()
     .trim()
     .max(64)
-    .allow(null, "")
+    .required()
     .messages({
+      "string.empty": "La especialidad del docente es obligatoria.",
       "string.max": "La especialidad debe tener como máximo 64 caracteres.",
+      "any.required": "La especialidad del docente es obligatoria.",
     }),
   password: Joi.string()
     .min(6)

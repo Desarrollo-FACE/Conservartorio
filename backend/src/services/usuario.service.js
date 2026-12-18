@@ -157,7 +157,7 @@ export async function createUsuario(data) {
     await docenteRepository.save(
       docenteRepository.create({
         id_persona: personaGuardada.id,
-        especialidad: data.especialidad ? data.especialidad.trim() : null,
+        especialidad: data.especialidad.trim(),
       }),
     );
   }
@@ -211,11 +211,11 @@ export async function updateUsuario(idPersona, data) {
       await docenteRepository.save(
         docenteRepository.create({
           id_persona: idPersona,
-          especialidad: data.especialidad ? data.especialidad.trim() : null,
+          especialidad: data.especialidad.trim(),
         }),
       );
     } else if (roles.includes("docente") && persona.docente && data.especialidad !== undefined) {
-      persona.docente.especialidad = data.especialidad ? data.especialidad.trim() : null;
+      persona.docente.especialidad = data.especialidad.trim();
       await docenteRepository.save(persona.docente);
     } else if (!roles.includes("docente") && persona.docente) {
       const doc = await docenteRepository.findOne({

@@ -1,15 +1,16 @@
 import Joi from "joi";
 import { validateRut } from "./rut.helper.js";
 
-// Esquema base con todas las reglas de validación de los atributos de Persona
 export const personaBaseValidation = Joi.object({
   rut: Joi.string()
     .trim()
     .max(12)
-    .allow(null, "")
+    .required()
     .custom(validateRut, "RUT validation")
     .messages({
+      "string.empty": "El RUT es obligatorio.",
       "string.max": "El RUT debe tener como máximo 12 caracteres.",
+      "any.required": "El RUT es obligatorio.",
     }),
 
   nombres: Joi.string()
@@ -17,6 +18,7 @@ export const personaBaseValidation = Joi.object({
     .max(64)
     .required()
     .messages({
+      "string.empty": "Los nombres son obligatorios.",
       "string.max": "Los nombres deben tener como máximo 64 caracteres.",
       "any.required": "Los nombres son obligatorios.",
     }),
@@ -24,27 +26,33 @@ export const personaBaseValidation = Joi.object({
   apellido_paterno: Joi.string()
     .trim()
     .max(64)
-    .allow(null, "")
+    .required()
     .messages({
+      "string.empty": "El apellido paterno es obligatorio.",
       "string.max": "El apellido paterno debe tener como máximo 64 caracteres.",
+      "any.required": "El apellido paterno es obligatorio.",
     }),
 
   apellido_materno: Joi.string()
     .trim()
     .max(64)
-    .allow(null, "")
+    .required()
     .messages({
+      "string.empty": "El apellido materno es obligatorio.",
       "string.max": "El apellido materno debe tener como máximo 64 caracteres.",
+      "any.required": "El apellido materno es obligatorio.",
     }),
 
   email: Joi.string()
     .trim()
     .email({ tlds: { allow: false } })
     .max(64)
-    .allow(null, "")
+    .required()
     .messages({
+      "string.empty": "El email es obligatorio.",
       "string.email": "El email debe tener un formato válido.",
       "string.max": "El email debe tener como máximo 64 caracteres.",
+      "any.required": "El email es obligatorio.",
     }),
 
   telefono: Joi.string()
@@ -94,4 +102,3 @@ export const personaUpdateBaseValidation = personaBaseValidation.fork(
   ],
   (schema) => schema.optional(),
 );
-

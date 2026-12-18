@@ -31,6 +31,7 @@ export async function handleLogout(req, res) {
   try {
     res.clearCookie("auth", {
       httpOnly: true,
+      sameSite: "lax",
     });
 
     return handleSuccess(res, 200, "Sesión cerrada correctamente.");

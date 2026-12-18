@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const docenteVal = document.getElementById("selectDocente").value;
     const tipoVal = document.getElementById("tipo").value || "instrumento";
-    const nivelVal = document.getElementById("nivel").value.trim() || null;
+    const nivelVal = document.getElementById("nivel").value.trim();
     const instVal =
       tipoVal === "instrumento" && selectInstrumento?.value
         ? parseInt(selectInstrumento.value, 10)

@@ -27,7 +27,7 @@ export const Alumno = new EntitySchema({
     estado: {
       type: "varchar",
       length: 32,
-      nullable: true,
+      nullable: false,
     },
     created_at: {
       type: "timestamp",

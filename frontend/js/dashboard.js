@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               </div>
               <div class="list-group list-group-flush">
                 <a href="/alumnos.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
-                  <span><i class="fa-solid fa-file-excel text-success me-2" aria-hidden="true"></i>Nómina y Carga de Datos Excel</span>
+                  <span><i class="fa-solid fa-user-graduate text-primary me-2" aria-hidden="true"></i>Nómina de Alumnos</span>
                   <i class="fa-solid fa-chevron-right text-muted small" aria-hidden="true"></i>
                 </a>
                 <a href="/buscar-alumno.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">

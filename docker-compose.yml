@@ -9,20 +9,22 @@ services:
       - ./backend:/app
       - /app/node_modules
     environment:
+      - DATABASE_URL=${DATABASE_URL:-}
       - DB_HOST=${DB_HOST}
       - DB_USER=${DB_USER}
       - DB_PASSWORD=${DB_PASSWORD}
       - DB_NAME=${DB_NAME}
       - DB_PORT=${DB_PORT}
+      - DB_SSL=${DB_SSL:-}
+      - DB_SYNC=${DB_SYNC:-true}
       - JWT_SECRET=${JWT_SECRET}
       - CHOKIDAR_USEPOLLING=true
-    depends_on:
-      database:
-        condition: service_healthy
 
   database:
     container_name: database
-    image: postgres:17.11-alpine
+    image: postgres:17.5-alpine
+    profiles:
+      - local-db
     ports:
       - "127.0.0.1:5433:5432"
     environment:

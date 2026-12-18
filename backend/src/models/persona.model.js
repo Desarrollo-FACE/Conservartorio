@@ -14,7 +14,7 @@ export const Persona = new EntitySchema({
       type: "varchar",
       length: 12,
       unique: true,
-      nullable: true,
+      nullable: false,
     },
     nombres: {
       type: "varchar",
@@ -24,17 +24,17 @@ export const Persona = new EntitySchema({
     apellido_paterno: {
       type: "varchar",
       length: 64,
-      nullable: true,
+      nullable: false,
     },
     apellido_materno: {
       type: "varchar",
       length: 64,
-      nullable: true,
+      nullable: false,
     },
     email: {
       type: "varchar",
       length: 64,
-      nullable: true,
+      nullable: false,
     },
     telefono: {
       type: "varchar",

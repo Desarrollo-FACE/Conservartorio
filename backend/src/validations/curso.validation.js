@@ -28,14 +28,21 @@ export const cursoValidation = Joi.object({
     .trim()
     .valid("instrumento", "teorico")
     .default("instrumento")
+    .required()
     .messages({
       "any.only": "El tipo de curso debe ser 'instrumento' o 'teorico'.",
+      "any.required": "El tipo de curso es obligatorio.",
     }),
 
   nivel: Joi.string()
     .trim()
     .max(32)
-    .allow(null, ""),
+    .required()
+    .messages({
+      "string.empty": "El nivel del curso es obligatorio.",
+      "string.max": "El nivel del curso no puede exceder los 32 caracteres.",
+      "any.required": "El nivel del curso es obligatorio.",
+    }),
 
   year: Joi.number()
     .integer()

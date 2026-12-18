@@ -15,7 +15,7 @@ export const ApoderadoAlumno = new EntitySchema({
     parentesco: {
       type: "varchar",
       length: 32,
-      nullable: true,
+      nullable: false,
     },
     created_at: {
       type: "timestamp",
